@@ -60,7 +60,7 @@ const generateResumePdfController = async (req, res) => {
     const {interviewId} = req.params;
 
     const interviewReport = await interviewReportModel.findById(interviewId);
-
+    console.log("interviewReport", interviewReport)
     if(!interviewReport){
         return res.status(404).json({
             message: "Interview report not found"
