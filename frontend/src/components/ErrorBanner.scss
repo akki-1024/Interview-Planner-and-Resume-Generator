@@ -1,0 +1,52 @@
+.error-banner {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.75rem 0.9rem;
+
+    background: rgba(248, 81, 73, 0.14);
+    border: 1px solid rgba(248, 81, 73, 0.45);
+    border-radius: 10px;
+    color: #ffa198;
+    font-size: 0.875rem;
+    line-height: 1.45;
+
+    &__icon {
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+        color: #f85149;
+    }
+
+    &__message {
+        margin: 0;
+        flex: 1;
+        word-break: break-word;
+    }
+
+    &__dismiss {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.2rem;
+        margin: -0.1rem -0.2rem 0 0;
+
+        background: transparent;
+        border: 0;
+        border-radius: 6px;
+        color: #ffa198;
+        cursor: pointer;
+        transition: background-color 0.15s, color 0.15s;
+
+        &:hover {
+            background: rgba(248, 81, 73, 0.22);
+            color: #fff;
+        }
+
+        &:focus-visible {
+            outline: 2px solid #f85149;
+            outline-offset: 2px;
+        }
+    }
+}
