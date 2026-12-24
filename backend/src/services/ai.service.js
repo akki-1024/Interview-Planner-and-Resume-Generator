@@ -56,20 +56,28 @@ async function generateInterviewReport({ resume, selfDescription, jobDescription
 }
 
 async function generatePdfFromHtml(htmlContent) {
-    console.log("BEFORE LAUNCH")
     const browser = await puppeteer.launch({
         headless: true,
-        args: ["--no-sandbox", "--disable-setuid-sandbox"],
+        args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
     });
-    console.log("browser", browser)
-    const page = await browser.newPage();
-    await page.setContent(htmlContent, {waitUntil: "networkidle0"});
 
-    const pdfBuffer = await page.pdf({format: "A4"});
-    console.log("pdfBuffer", pdfBuffer)
-    await browser.close();
+    try {
+        const page = await browser.newPage();
+        console.log("1. page created");
 
-    return pdfBuffer;
+        await page.setContent(htmlContent, { waitUntil: "load", timeout: 60000 });
+        console.log("2. content set");
+
+        const pdf = await page.pdf({ format: "A4", printBackground: true });
+        console.log("3. pdf generated", pdf.length);
+
+        return Buffer.from(pdf);
+    } catch (error) {
+        console.error("PDF failed:", error);
+        throw error;
+    } finally {
+        await browser.close();
+    }
 }
 
 async function generateResumePdf({resume, selfDescription, jobDescription}) {
