@@ -63,13 +63,10 @@ async function generatePdfFromHtml(htmlContent) {
 
     try {
         const page = await browser.newPage();
-        console.log("1. page created");
 
         await page.setContent(htmlContent, { waitUntil: "load", timeout: 60000 });
-        console.log("2. content set");
 
         const pdf = await page.pdf({ format: "A4", printBackground: true });
-        console.log("3. pdf generated", pdf.length);
 
         return Buffer.from(pdf);
     } catch (error) {
@@ -85,9 +82,6 @@ async function generateResumePdf({resume, selfDescription, jobDescription}) {
     const resumepdfSchema = z.object({
         html: z.string().describe("The HTML content of the resume which can be converted to PDF using any library like puppeteer")
     })
-
-    console.log('resumepdfSchema', resumepdfSchema)
-    console.log({resume, selfDescription, jobDescription})
 
     const prompt = `
         You are an experienced resume writer. Rewrite the candidate's resume so it is tailored to the job description.
@@ -150,8 +144,6 @@ async function generateResumePdf({resume, selfDescription, jobDescription}) {
             responseJsonSchema: z.toJSONSchema(resumepdfSchema)
         }
     });
-
-    console.log("response", response)
 
     const jsonContent = JSON.parse(response.text);
 
