@@ -56,15 +56,17 @@ async function generateInterviewReport({ resume, selfDescription, jobDescription
 }
 
 async function generatePdfFromHtml(htmlContent) {
+    console.log("BEFORE LAUNCH")
     const browser = await puppeteer.launch({
         headless: true,
         args: ["--no-sandbox", "--disable-setuid-sandbox"],
     });
+    console.log("browser", browser)
     const page = await browser.newPage();
     await page.setContent(htmlContent, {waitUntil: "networkidle0"});
 
     const pdfBuffer = await page.pdf({format: "A4"});
-
+    console.log("pdfBuffer", pdfBuffer)
     await browser.close();
 
     return pdfBuffer;
@@ -75,6 +77,9 @@ async function generateResumePdf({resume, selfDescription, jobDescription}) {
     const resumepdfSchema = z.object({
         html: z.string().describe("The HTML content of the resume which can be converted to PDF using any library like puppeteer")
     })
+
+    console.log('resumepdfSchema', resumepdfSchema)
+    console.log({resume, selfDescription, jobDescription})
 
     const prompt = `
         You are an experienced resume writer. Rewrite the candidate's resume so it is tailored to the job description.
@@ -137,6 +142,8 @@ async function generateResumePdf({resume, selfDescription, jobDescription}) {
             responseJsonSchema: z.toJSONSchema(resumepdfSchema)
         }
     });
+
+    console.log("response", response)
 
     const jsonContent = JSON.parse(response.text);
 
