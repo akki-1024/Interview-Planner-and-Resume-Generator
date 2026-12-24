@@ -33,16 +33,16 @@ const interviewReportSchema = z.object({
 
 async function generateInterviewReport({ resume, selfDescription, jobDescription }) {
     const prompt = `Generate an interview preparation report for this candidate.
-Use only facts from the resume and self description. Do not invent experience.
+        Use only facts from the resume and self description. Do not invent experience.
 
-Resume:
-${resume}
+        Resume:
+        ${resume}
 
-Self description:
-${selfDescription}
+        Self description:
+        ${selfDescription}
 
-Job description:
-${jobDescription}`;
+        Job description:
+        ${jobDescription}`;
 
     const response = await ai.models.generateContent({
         model: "gemini-3.1-flash-lite",
@@ -56,7 +56,10 @@ ${jobDescription}`;
 }
 
 async function generatePdfFromHtml(htmlContent) {
-    const browser = await puppeteer.launch();
+    const browser = await puppeteer.launch({
+        headless: true,
+        args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    });
     const page = await browser.newPage();
     await page.setContent(htmlContent, {waitUntil: "networkidle0"});
 
