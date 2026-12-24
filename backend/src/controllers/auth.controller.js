@@ -47,7 +47,12 @@ const registerUserController = async (req, res) => {
             expiresIn: "1d"
         });
 
-    res.cookie("token", token);
+    res.cookie("token", token, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "lax",
+        maxAge: 24 * 60 * 60 * 1000,
+    });
 
     res.status(201).json({
         message: "User registered successfully",
@@ -82,7 +87,12 @@ const loginUserController = async (req, res) => {
 
     const token = jwt.sign({ id: user._id, username: user.username }, process.env.JWT_SECRET, { expiresIn: "1d" });
 
-    res.cookie("token", token);
+    res.cookie("token", token, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "lax",
+        maxAge: 24 * 60 * 60 * 1000,
+    });
 
     res.status(200).json({
         message: "User logged in successfully",
